@@ -49,6 +49,11 @@
     .field { margin-bottom: 14px; }
     label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
     .hint { display: block; color: var(--muted); font-size: 0.79rem; margin-top: 5px; }
+    .help { margin-top: 6px; font-size: 0.79rem; color: var(--muted); }
+    .help summary { cursor: pointer; color: var(--accent, var(--text)); }
+    .help pre { margin: 5px 0; padding: 7px 9px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; overflow-x: auto; }
+    .help pre code { font-size: 0.75rem; white-space: pre; }
+    .help p { margin: 6px 0 2px; }
     input, select {
       width: 100%;
       border: 1px solid var(--border);
@@ -147,6 +152,15 @@
           <label for="domain">AD Domain / Realm *</label>
           <input id="domain" placeholder="contoso.com" />
           <span class="hint">Kerberos realm (AD DNS domain), e.g. oscp.exam. Used for /domain on asktgt.</span>
+          <details class="help">
+            <summary>How to get the domain</summary>
+            <p>From kali, over WinRM on the relay host:</p>
+            <pre><code>PYTHONNOUSERSITE=1 impacket-wmiexec 'USER:PASS@PC01' 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -c "(Get-CimInstance Win32_ComputerSystem).Domain"'</code></pre>
+            <p>From a shell already on the host (RDP/WinRM):</p>
+            <pre><code>(Get-CimInstance Win32_ComputerSystem).Domain</code></pre>
+            <pre><code>$env:USERDNSDOMAIN</code></pre>
+            <p>Or over SMB, the NetBIOS name: <code>nxc smb PC01</code>.</p>
+          </details>
           <div class="error" id="domainError"></div>
         </div>
 
