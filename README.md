@@ -1,6 +1,6 @@
 # Kerberoast-All via PC01 - Script Builder
 
-### 🔗 [Open the live tool](https://mr-tomr.github.io/kerberoast-form-/)
+### 🔗 [Open the live tool](https://mr-tomr.github.io/kerberoast-form/)
 
 A single-file, client-side web form that fills in and downloads the
 [`kerberoast-all-via-pc01.sh`](scripts/kerberoast-all-via-pc01.sh) script.
